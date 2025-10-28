@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Jogo: Adivinhe o Número</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            text-align: center;
+            margin-top: 80px;
+        }
+        #container {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #aaa;
+        }
+        input {
+            width: 80px;
+            font-size: 16px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 6px 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #mensagem {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <h2>Adivinhe o Número</h2>
+    <p>Tente adivinhar o número secreto de 1 até 20</p>
+    <input type="number" id="palpite" min="1" max="20">
+    <button onclick="tentar()">Chutar</button>
+    <p>Tentativas restantes: <span id="tentativas">5</span></p>
+    <p id="mensagem"></p>
+</div>
+
+<script>
+    const numeroSecreto = 7;
+    let tentativas = 5;
+
+    function tentar() {
+        let palpite = document.getElementById("palpite").value;
+        let msg = document.getElementById("mensagem");
+
+        if (tentativas > 0) {
+            tentativas--;
+            document.getElementById("tentativas").innerText = tentativas;
+
+            if (palpite == numeroSecreto) {
+                msg.innerText = "Parabéns! Você acertou!";
+                desativarJogo();
+            } else if (palpite > numeroSecreto) {
+                msg.innerText = "O número é menor!";
+            } else {
+                msg.innerText = "O número é maior!";
+            }
+
+            if (tentativas == 0 && palpite != numeroSecreto) {
+                msg.innerText = "Você perdeu! O número correto era " + numeroSecreto;
+                desativarJogo();
+            }
+        }
+    }
+
+    function desativarJogo() {
+        document.getElementById("palpite").disabled = true;
+    }
+</script>
+
+</body>
+</html>
